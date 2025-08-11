@@ -1,0 +1,39 @@
+# AI Research Email Automation
+
+This tool automatically emails AI research results on an hourly basis.
+
+## Setup Instructions
+
+1. Create a text file named `ai_research_results.txt` on your desktop.
+2. Edit the `email_sender.py` script with your email credentials.
+3. Install required Python packages： msal （可以激活venv）
+
+
+## Files
+
+- `email_sender.py`: Reads the desktop text file and sends its content via email
+- `scheduler.py`: Schedules the email_sender to run every hour
+- `setup_autostart.ps1`: Creates a Windows scheduled task to autostart the scheduler
+- `run_scheduler.ps1`: Helper script for the scheduled task
+- `sample_ai_research.txt`: Sample content (copy this to your desktop as `ai_research_results.txt`)
+
+## 补充提示
+使用 OAuth2 进行身份验证，需要对email_sender.py进行调整 -> 注册 Azure 应用程序
+1. 登录 Azure门户。
+2. 转到 Azure Active Directory > 应用注册。
+3. 点击 新注册，填写以下信息：
+4. 名称: 任意名称（如 EmailSenderApp）。
+5. 支持的帐户类型: 选择适合你的选项（如“仅限此组织目录中的帐户”）。
+6. 重定向 URI: 选择“公共客户端/移动应用程序”，并填写 http://localhost(不必要)
+7. 在注册完成的页面中，记下以下信息：
+    应用程序(客户端) ID
+    目录(租户) ID
+然后你需要配置下面权限
+在应用程序页面，转到 API 权限。
+点击 添加权限 > Microsoft Graph > 委托的权限。
+搜索并选择以下权限：
+Mail.Send
+User.Read
+点击 添加权限。
+如果需要管理员同意权限，请点击 管理员同意。
+
